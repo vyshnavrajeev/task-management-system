@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- HEADER -->
+<div class="row mb-4 align-items-center">
+    <div class="col-md-6">
+        <h3 class="fw-bold">My Tasks</h3>
+        <p class="text-muted mb-0">Manage your daily work efficiently</p>
+    </div>
+
+    <div class="col-md-6 text-end">
+        <a href="/add_task" class="btn btn-primary">
+            ➕ Add Task
+        </a>
+    </div>
+</div>
+
+<!-- STATUS CARDS -->
+<div class="row mb-4">
+
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <h6 class="text-muted">Pending</h6>
+                <h2 class="fw-bold text-secondary">
+                    {{ pending_tasks }}
+                </h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <h6 class="text-muted">In Progress</h6>
+                <h2 class="fw-bold text-info">
+                    {{ in_progress_tasks }}
+                </h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <h6 class="text-muted">Completed</h6>
+                <h2 class="fw-bold text-success">
+                    {{ completed_tasks }}
+                </h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- PROGRESS BAR -->
+<div class="card mb-4 shadow-sm">
+    <div class="card-body">
+        <div class="d-flex justify-content-between mb-2">
+            <span class="fw-semibold">Task Progress</span>
+            <span class="text-muted">
+                {{ completed_tasks }} / {{ total_tasks }} completed
+            </span>
+        </div>
+
+        <div class="progress" style="height: 18px;">
+            <div class="progress-bar progress-bar-striped progress-bar-animated
+                {% if progress < 40 %}bg-danger
+                {% elif progress < 80 %}bg-warning
+                {% else %}bg-success{% endif %}"
+                role="progressbar"
+                style="width: {{ progress }}%;">
+                {{ progress }}%
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- TASK TABLE -->
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+
+        <table class="table table-hover mb-0">
+            <thead style="background-color:#e2e8f0;">
+                <tr class="text-center">
+                    <th class="text-start ps-4">Title</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Due Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% for task in tasks %}
+                <tr class="align-middle text-center">
+                    <td class="text-start ps-4 fw-semibold">
+                        {{ task.title }}
+                    </td>
+
+                    <!-- PRIORITY -->
+                    <td>
+                        <span class="badge 
+                            {% if task.priority=='High' %}bg-danger
+                            {% elif task.priority=='Medium' %}bg-warning text-dark
+                            {% else %}bg-success{% endif %}">
+                            {{ task.priority }}
+                        </span>
+                    </td>
+
+                    <!-- STATUS -->
+                    <td>
+                        <span class="badge 
+                            {% if task.status=='Pending' %}bg-secondary
+                            {% elif task.status=='In Progress' %}bg-info
+                            {% else %}bg-success{% endif %}">
+                            {{ task.status }}
+                        </span>
+
+                        {% if task.status != 'Completed' %}
+                            <br>
+                            <a href="/toggle_status/{{ task.task_id }}" 
+                               class="btn btn-sm btn-outline-success mt-1">
+                               ✔ Mark Next
+                            </a>
+                        {% endif %}
+                    </td>
+
+                    <!-- DUE DATE -->
+                    <td>
+                        {% if task.due_date|string < today|string and task.status != 'Completed' %}
+                            <span class="text-danger fw-bold">{{ task.due_date }}</span>
+                        {% else %}
+                            {{ task.due_date }}
+                        {% endif %}
+                    </td>
+
+                    <!-- ACTIONS -->
+                    <td>
+                        <a href="/edit_task/{{ task.task_id }}" 
+                           class="btn btn-sm btn-outline-primary me-1">
+                           ✏ Edit
+                        </a>
+
+                        <a href="/delete_task/{{ task.task_id }}" 
+                           class="btn btn-sm btn-outline-danger"
+                           onclick="return confirm('Delete this task?')">
+                           🗑 Delete
+                        </a>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+
+        </table>
+
+        <!-- EMPTY STATE -->
+        {% if tasks|length == 0 %}
+        <div class="text-center p-5 text-muted">
+            <h5>No tasks yet</h5>
+            <p class="mb-3">Start by adding your first task</p>
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+{% endblock %}

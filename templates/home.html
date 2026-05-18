@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<div class="row align-items-center" style="min-height:70vh;">
+
+    <div class="col-md-6">
+        <h1 class="fw-bold mb-3">
+            Manage Your Tasks<br>Smart & Simple
+        </h1>
+
+        <p class="text-muted mb-4">
+            A simple task management system to organize, track, and complete your daily work efficiently.
+        </p>
+
+        <a href="/login" class="btn btn-primary btn-lg me-2">
+            Login
+        </a>
+
+        <a href="/register" class="btn btn-outline-primary btn-lg">
+            Get Started
+        </a>
+    </div>
+
+    <div class="col-md-6 text-center">
+        <div class="card shadow-sm p-4">
+            <h5 class="fw-semibold mb-2">Why Task Manager?</h5>
+            <ul class="list-unstyled text-muted">
+                <li>✔ Add and manage tasks</li>
+                <li>✔ Track progress visually</li>
+                <li>✔ Update task status easily</li>
+                <li>✔ Secure login system</li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
